@@ -1,49 +1,69 @@
 #!/bin/bash
 
-# Function to display the script usage
+SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+
+# Set default GPU usage
+USE_GPU=0
+
+# Help message
 usage() {
-    echo "Usage: $0 [-h] [-c image_name]"
-    echo "  -h              Display this help message."
-    echo "  -c image_name     Specify the name of docker image."
-    exit 1
+  echo "Usage: $0 [-u <use_gpu>] [-c image_name]"
+  echo "Options:"
+  echo "  -c image_name     Specify the name of docker image."
+  echo "  -u <use_gpu>  Set GPU usage (0 - disable, 1 - enable, default: 0)"
+  echo "  -h             Display this help message"
+  exit 1
 }
 
 # Default values
 image_name=""
 
-# Parse the command-line arguments
-while getopts ":hc:n:" opt; do
-    case $opt in
-        h)
-            usage
-            ;;
-        c)
-            image_name="$OPTARG"
-            ;;
-        \?)
-            echo "Invalid option: -$OPTARG"
-            usage
-            ;;
-        :)
-            echo "Option -$OPTARG requires an argument."
-            usage
-            ;;
-    esac
+
+# Process command-line arguments
+while getopts "u:c:h" opt; do
+  case $opt in
+    u)
+      USE_GPU=$OPTARG
+      ;;
+    c)
+      image_name=$OPTARG
+      ;;
+    h)
+      usage
+      ;;
+    \?)
+      echo "Invalid option: -$OPTARG" >&2
+      usage
+      ;;
+  esac
 done
 
-SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+if [[ -z "$image_name" ]]; then
+  docker login registry.gitlab.com
+  image_name="registry.gitlab.com/drone-programming/skillbox/module_7/px4_simulation:latest"
+fi
+
+# Set runtime and GPU flags based on the USE_GPU variable
+if [[ $USE_GPU -eq 0 ]]; then
+  RUNTIME_FLAG=""
+else
+  RUNTIME_FLAG="--runtime=nvidia --gpus all"
+fi
+
 
 # Container run
+xhost.local +
+
 CONTAINER_ID=$(docker run -it --rm -d --privileged \
+    --network=host  \
+    --name px4_simulation_m7 \
     --user=$(id -u $USER):$(id -g $USER) \
-    --network=host \
-    --name px4_simulation \
     --env="DISPLAY" \
-    --runtime=nvidia --gpus all \
     --env="LIBGL_ALWAYS_SOFTWARE=0" \
     --volume="/tmp/.X11-unix:/tmp/.X11-unix:rw" \
-    --volume="$SCRIPT_DIR/..:/home/docker/app" \
-   $image_name)
+    --volume="$SCRIPT_DIR/..":/home/docker/app \
+    $RUNTIME_FLAG \
+    $image_name )
 
 
 # Run gazebo
