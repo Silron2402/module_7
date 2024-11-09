@@ -9,12 +9,22 @@
       <uri>model://rangefinder</uri>
   </include>
 
+  <include>
+    <uri>model://lidar_2d_ros</uri>
+    <pose>0.0 0 0.1 0 0 0</pose>
+  </include>
+
 	<include>
       <uri>model://navigation_cam</uri>
       <pose>0 0 -0.04 0 1.578 0</pose>
       <cameraName>camera_down</cameraName>
       <frameName>/camera_down</frameName>
   </include>
+
+  <joint name="range_2d_joint" type="fixed">
+    <parent>iris::base_link</parent>
+    <child>lidar_2d_ros::lidar_2d_link</child>
+  </joint>
 
 	<joint name="range_down_joint" type="fixed">
       <child>rangefinder::link</child>

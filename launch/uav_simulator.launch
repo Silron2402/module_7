@@ -42,6 +42,11 @@
 	    args="0 0 0 -1.57 0 -1.57 base_link depth_sensor_link 10">
     </node>
 
+    <!-- Static tranform 2d lidar to base_link -->
+     <node pkg="tf" type="static_transform_publisher" name="lidar_to_uav_link_tf"
+	    args="0 0 0 0 0 0 base_link lidar_sensor_link 10">
+    </node>
+
     <group if="$(arg rviz_enable)">
         <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg script_directory)/../config/config.rviz" />
     </group>
