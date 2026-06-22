@@ -144,6 +144,7 @@ void OctoTest::publishOctomap()
     octomapPub_.publish(octomapMsg);
     ROS_INFO("Published Octomap (resolution: %.3f m)", octomapMsg.resolution);
 
+    
     /*nav_msgs::OccupancyGrid grid_msg;
     grid_msg.header.frame_id = "map";
     grid_msg.header.stamp = ros::Time::now();

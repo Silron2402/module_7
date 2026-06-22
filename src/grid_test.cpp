@@ -100,9 +100,5 @@ void GridMaker::rosNodeInit()
     // Инициализируем publisher для целевого состояния ЛА
     // setPointPub_ = n_.advertise<mavros_msgs::PositionTarget>("mavros/setpoint_raw/local", 10);
 
-    // Создаём publisher для публикации положения по данным камеры
-    // setPosePub_ = n_.advertise<geometry_msgs::PoseStamped>("/mavros/vision_pose/pose", 10);
 
-    // Создаём publisher для публикации скорости
-    // setVelPub_ = n_.advertise<geometry_msgs::TwistStamped>("/mavros/setpoint_velocity/cmd_vel", 10);
 }

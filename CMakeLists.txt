@@ -25,7 +25,6 @@ include_directories(
   ${PCL_INCLUDE_DIRS}
 )
 
-
 catkin_package(
   INCLUDE_DIRS include      # Указываем папку с заголовочными файлами
   # Перечисляем зависимости от других catkin-пакетов

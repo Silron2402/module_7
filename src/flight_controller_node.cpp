@@ -23,8 +23,7 @@ int main(int argc, char **argv)
       
 
     // Немного ждем пока сообщения начнут приходить на автопилот
-    //ros::Rate rate(1.0);
-    rate.sleep();
+      rate.sleep();
 
    // mapper.startVisualization();  // Запуск потока визуализации
 
